@@ -26,6 +26,7 @@ import {
     compareLoginSource,
     createOrListFormatter,
     formatUIFieldLabel,
+    formatUIFieldPlaceholder,
 } from "#flow/stages/identification/utils";
 
 import AKFieldset from "#styles/authentik/components/Fieldset/fieldset.css";
@@ -298,7 +299,7 @@ export class IdentificationStage extends BaseStage<
     protected renderUidField(
         id: string,
         type: "email" | "text",
-        label: string,
+        placeholder: string,
         initialUserIdentification: string | null,
         passwordFields?: boolean,
     ) {
@@ -314,7 +315,7 @@ export class IdentificationStage extends BaseStage<
             id=${id}
             type=${type}
             name="uidField"
-            placeholder=${label}
+            placeholder=${placeholder}
             autofocus
             autocomplete=${autocomplete}
             spellcheck="false"
@@ -361,15 +362,15 @@ export class IdentificationStage extends BaseStage<
         const offerRecovery = flowDesignation === FlowDesignationEnum.Recovery;
         const type = fields.length === 1 && fields[0] === UserFieldsEnum.Email ? "email" : "text";
 
-        const label = createOrListFormatter(this.activeLanguageTag).format(
-            fields.map((field) => formatUIFieldLabel(field)),
-        );
+        const listFormatter = createOrListFormatter(this.activeLanguageTag);
+        const label = listFormatter.format(fields.map(formatUIFieldLabel));
+        const placeholder = listFormatter.format(fields.map(formatUIFieldPlaceholder));
 
         // prettier-ignore
         return html`${offerRecovery ? this.renderRecoveryMessage() : nothing}
             <div class="pf-c-form__group">
                 ${AKLabel({ required: true, htmlFor: inputID }, label)}
-                ${this.renderUidField(inputID, type, label, initialUserIdentification, passwordFields)}
+                ${this.renderUidField(inputID, type, placeholder, initialUserIdentification, passwordFields)}
                 ${rememberMeController?.renderToggleInput() ?? null}
                 ${AKFormErrors({ errors: challenge.responseErrors?.uid_field })}
             </div>
@@ -398,7 +399,7 @@ export class IdentificationStage extends BaseStage<
             class="pf-c-button pf-m-secondary pf-m-block"
             data-ouia-component-id="passwordless"
         >
-            ${msg("Use a security key")}
+            ${msg("Use a passkey")}
         </a> `;
     }
 

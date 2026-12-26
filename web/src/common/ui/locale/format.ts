@@ -171,8 +171,7 @@ export function formatLocaleDisplayNames(
 
     // Process all locales
     for (const tag of allLocales) {
-        // Skip pseudo unless debug
-        if (tag === PseudoLanguageTag && !debug) {
+        if (tag !== SourceLanguageTag && !(tag === PseudoLanguageTag && debug)) {
             continue;
         }
 

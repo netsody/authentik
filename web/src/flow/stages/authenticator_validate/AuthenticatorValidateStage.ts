@@ -52,8 +52,8 @@ const createDevicePickerPropMap = () =>
         },
         [DeviceClassesEnum.Webauthn]: {
             icon: "fa-mobile-alt",
-            label: msg("Security key"),
-            description: msg("Use a Passkey or security key to prove your identity."),
+            label: msg("Passkey"),
+            description: msg("Use a passkey to prove your identity."),
         },
         [DeviceClassesEnum.Totp]: {
             icon: "fa-clock",

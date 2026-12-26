@@ -12,7 +12,7 @@ import { map } from "lit/directives/map.js";
 
 /**
  * @part list - The list element containing the links
- * @part list-item - Each item in the list, including the "Powered by authentik" item
+ * @part list-item - Each item in the list
  * @part list-item-link - The link element for each item, if applicable
  */
 @customElement("ak-brand-links")
@@ -33,13 +33,7 @@ export class BrandLinks extends AKElement {
     public links: FooterLink[] = globalAK().brand.uiFooterLinks || [];
 
     render() {
-        const links = [
-            ...this.links,
-            {
-                name: msg("Powered by authentik"),
-                href: null,
-            },
-        ];
+        const { links } = this;
 
         return html`<ul
             aria-label=${msg("Site links")}

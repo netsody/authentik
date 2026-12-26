@@ -144,58 +144,13 @@ export function isTargetLanguageTag(
 //#region Auto-Detection
 
 /**
- * Auto-detect the best locale to use from several sources.
- *
- * @remarks
- *   The persisted preference is not read here: it lives in the Django language cookie, which the
- *   server reads to produce the locale hint. See {@link persistLocale}.
- *   The order of precedence is:
- *
- *   1. A `locale` URL parameter (a dev/test override; the server honors the same parameter when
- *      rendering the shell, so client and server cannot disagree)
- *   2. The server-context locale hint.
- *   3. The browser's navigator language (only relevant on a first anonymous visit, when the server had
- *      nothing persisted to resolve from)
- *   4. A provided fallback locale code
- *   5. The source locale (English)
- * @param languageTagHint An optional locale code hint.
- * @param fallbackLanguageTag An optional fallback locale code.
- *
- * @returns The best-matching supported locale code.
+ * Resolve the interface language, which is always English in the Netsody build.
  */
 export function autoDetectLanguage(
-    languageTagHint?: Intl.UnicodeBCP47LocaleIdentifier | null,
-    fallbackLanguageTag?: Intl.UnicodeBCP47LocaleIdentifier | null,
+    _languageTagHint?: Intl.UnicodeBCP47LocaleIdentifier | null,
+    _fallbackLanguageTag?: Intl.UnicodeBCP47LocaleIdentifier | null,
 ): TargetLanguageTag {
-    let localeParam: string | null = null;
-
-    if (self.location) {
-        const searchParam = new URLSearchParams(self.location.search);
-
-        localeParam = searchParam.get("locale");
-    }
-
-    const candidates = [
-        localeParam,
-        languageTagHint,
-        ...(self.navigator?.languages || []),
-        fallbackLanguageTag,
-    ].filter((item): item is string => !!item);
-
-    const firstSupportedLocale = findSupportedLocale(candidates);
-
-    if (!firstSupportedLocale) {
-        console.debug(`authentik/locale: Falling back to source locale`, {
-            SourceLanguageTag,
-            languageTagHint,
-            fallbackLanguageTag,
-            candidates,
-        });
-
-        return SourceLanguageTag;
-    }
-
-    return firstSupportedLocale;
+    return SourceLanguageTag;
 }
 
 /**
